@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<title>Sorting Dashboard</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #1e1e2f, #2c2c54);
+    color: white;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    padding: 20px;
+}
+
+.header button {
+    padding: 10px 20px;
+    background: #ff7a18;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.header button:hover {
+    transform: scale(1.1);
+}
+
+/* GRID */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 30px;
+}
+
+/* CARD */
+.card {
+    background: #2f2f4f;
+    border-radius: 15px;
+    padding: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+h2 {
+    text-align: center;
+}
+
+/* ARRAYS */
+.array {
+    background: #1e1e2f;
+    padding: 10px;
+    border-radius: 8px;
+    margin: 10px 0;
+    font-family: monospace;
+    font-size: 14px;
+    word-wrap: break-word;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Sorting Algorithms</h1>
+    <button onclick="generate()">Generate New Array</button>
+</div>
+
+<div class="container">
+
+<div class="card">
+    <h2>Bubble Sort</h2>
+    <div>Unsorted:</div>
+    <div class="array" id="b1"></div>
+    <div>Sorted:</div>
+    <div class="array" id="b2"></div>
+</div>
+
+<div class="card">
+    <h2>Selection Sort</h2>
+    <div>Unsorted:</div>
+    <div class="array" id="s1"></div>
+    <div>Sorted:</div>
+    <div class="array" id="s2"></div>
+</div>
+
+<div class="card">
+    <h2>Insertion Sort</h2>
+    <div>Unsorted:</div>
+    <div class="array" id="i1"></div>
+    <div>Sorted:</div>
+    <div class="array" id="i2"></div>
+</div>
+
+</div>
+
+<script>
+// генерація масиву
+function randomArray() {
+    let arr = [];
+    for (let i = 0; i < 10; i++) {
+        arr.push(Math.floor(Math.random() * 100));
+    }
+    return arr;
+}
+
+// Bubble
+function bubbleSort(arr) {
+    for (let i = 0; i < arr.length; i++) {
+        let swapped = false;
+        for (let j = 0; j < arr.length - i - 1; j++) {
+            if (arr[j] > arr[j + 1]) {
+                [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
+                swapped = true;
+            }
+        }
+        if (!swapped) break;
+    }
+    return arr;
+}
+
+// Selection
+function selectionSort(arr) {
+    for (let i = 0; i < arr.length; i++) {
+        let min = i;
+        for (let j = i + 1; j < arr.length; j++) {
+            if (arr[j] < arr[min]) min = j;
+        }
+        [arr[i], arr[min]] = [arr[min], arr[i]];
+    }
+    return arr;
+}
+
+// Insertion
+function insertionSort(arr) {
+    for (let i = 1; i < arr.length; i++) {
+        let key = arr[i];
+        let j = i - 1;
+
+        while (j >= 0 && arr[j] > key) {
+            arr[j + 1] = arr[j];
+            j--;
+        }
+
+        arr[j + 1] = key;
+    }
+    return arr;
+}
+
+// запуск
+function generate() {
+    let arr = randomArray();
+
+    document.getElementById("b1").innerText = arr;
+    document.getElementById("b2").innerText = bubbleSort([...arr]);
+
+    document.getElementById("s1").innerText = arr;
+    document.getElementById("s2").innerText = selectionSort([...arr]);
+
+    document.getElementById("i1").innerText = arr;
+    document.getElementById("i2").innerText = insertionSort([...arr]);
+}
+
+generate();
+</script>
+
+</body>
+</html>
